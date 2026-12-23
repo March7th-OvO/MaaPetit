@@ -99,6 +99,13 @@
         "screencap": "ScreenCaptureKit",
         "input": "GlobalEvent"
       }
+    },
+    {
+      "name": "petit_adb",
+      "label": "$controller.petit_adb.label",
+      "description": "$controller.petit_adb.description",
+      "type": "Adb",
+      "display_short_side": 720
     }
   ],
   "resource": [
@@ -113,7 +120,8 @@
         "petit_windows",
         "petit_linux_gamescope",
         "petit_linux_portal",
-        "petit_macos"
+        "petit_macos",
+        "petit_adb"
       ]
     }
   ],

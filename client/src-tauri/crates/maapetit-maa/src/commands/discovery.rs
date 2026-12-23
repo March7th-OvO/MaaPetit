@@ -97,6 +97,16 @@ impl Devices {
         self.publish(result_devices, |s| &mut s.adb)
     }
 
+    pub(super) fn cached_adb_device(&self, adb_path: &str, address: &str) -> Option<AdbDevice> {
+        self.0
+            .lock()
+            .ok()?
+            .adb
+            .iter()
+            .find(|device| device.adb_path == adb_path && device.address == address)
+            .cloned()
+    }
+
     pub(super) fn find_windows(
         &self,
         class_regex: Option<String>,

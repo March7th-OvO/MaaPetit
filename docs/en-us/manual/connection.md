@@ -11,6 +11,14 @@ Keep two Windows rules in mind during any run:
 - **Never minimize the game window**: Minimizing *Petit Planet* to the taskbar stops Windows from rendering new frames, causing frozen or black captures. In **Background Mode**, other normal windows can sit in front of the game, as long as the game window itself stays unminimized on the current virtual desktop.
 - **Match Administrator privileges**: When the game client runs elevated (as Administrator), a standard-privilege `MaaPetit.exe` can still capture frames, but Windows User Interface Privilege Isolation (UIPI) silently drops simulated clicks and keystrokes. Right-click `MaaPetit.exe` and choose **Run as administrator** to restore input control.
 
+## Android Emulator (ADB)
+
+1. Start the emulator, enable ADB debugging in its settings, and open the game inside the emulator.
+2. Under **Connection Settings** in MaaPetit, choose **Android Emulator (ADB)**, search for devices, and select your emulator instance.
+3. If the emulator does not appear, add Android SDK Platform-Tools' `adb` to `PATH` on the MaaPetit host. Run `adb connect 127.0.0.1:<port>` with the local port shown in the emulator settings, then search again in MaaPetit. When using the LAN WebUI, do this on the machine running the desktop app or headless service.
+
+MaaFramework selects the available capture and touch methods and scales the captured frames to a 720-pixel short side. The controller currently supports connection, screen capture, and touch input. The task list is empty in ADB mode while desktop tasks await adaptation to the mobile layout and gestures.
+
 ## Game Display Profiles (16:9 / 16:10 / 21:9)
 
 Set **Settings → Display & Engine -> Game Display Profile** to match your current in-game aspect ratio:

@@ -746,6 +746,8 @@
   "option.PlayerPositionCalibration.description": "选择实时打开 M 大地图计算角色 (x, y, z) 坐标的算法。默认推荐「图像识别」：将地图视野与全岛缓存匹配定位，速度更快；「两线相交校准 (实验功能)」：将角色拖至屏幕中心并放大至最大后，依次滑动至相邻地图边界按绿色区块网格周期测距求交，尚未完成全分辨率实机验收，未确认双轴触边时会自动回退到图像识别。",
   "option.PlayerPositionCalibration.case.ImageRecognition": "图像识别",
   "option.PlayerPositionCalibration.case.AxisIntersection": "两线相交校准 (实验功能)",
+  "controller.petit_adb.label": "安卓模拟器（ADB）",
+  "controller.petit_adb.description": "通过 ADB 连接安卓模拟器，支持截图和触控。游戏任务需要适配移动端界面后才会显示。",
   "controller.petit_macos.label": "macOS 原生窗口",
   "controller.petit_macos.description": "连接 macOS 上的星布谷地窗口（默认配合 MacGacha 启停，也可手动连接其他兼容窗口）。需要屏幕录制和辅助功能权限；失焦时暂停输入。",
   "option.MacOSHost.label": "macOS 游戏托管方案",

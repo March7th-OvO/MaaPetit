@@ -232,9 +232,13 @@ pub(super) async fn release_window_hold(
 }
 
 /// POST /api/maa/instances/:id/connect
-fn allows_controller(config: &ControllerConfig, controllers: &[serde_json::Value]) -> bool {
-    let expected_type = match config {
-        ControllerConfig::Adb { .. } => return false,
+fn authorize_controller(
+    config: ControllerConfig,
+    controllers: &[serde_json::Value],
+    find_adb: impl FnOnce(&str, &str) -> Option<maapetit_maa::AdbDevice>,
+) -> Option<ControllerConfig> {
+    let expected_type = match &config {
+        ControllerConfig::Adb { .. } => "Adb",
         ControllerConfig::Win32 { .. } => "Win32",
         ControllerConfig::MacOS { .. } => "MacOS",
         ControllerConfig::WlRoots { .. } => "WlRoots",
@@ -243,12 +247,36 @@ fn allows_controller(config: &ControllerConfig, controllers: &[serde_json::Value
         ControllerConfig::Linux { .. } => "Linux",
     };
 
-    controllers.iter().any(|entry| {
+    let declared = controllers.iter().any(|entry| {
         entry
             .get("type")
             .and_then(|t| t.as_str())
             .is_some_and(|t| t.eq_ignore_ascii_case(expected_type))
-    })
+    });
+    if !declared {
+        return None;
+    }
+
+    if let ControllerConfig::Adb {
+        adb_path,
+        address,
+        display_short_side,
+        ..
+    } = &config
+    {
+        // ADB launches a host executable. Only use the path, address and settings
+        // returned together by the host's device scan.
+        let device = find_adb(adb_path, address)?;
+        return Some(ControllerConfig::Adb {
+            adb_path: device.adb_path,
+            address: device.address,
+            screencap_methods: device.screencap_methods.to_string(),
+            input_methods: device.input_methods.to_string(),
+            config: device.config,
+            display_short_side: *display_short_side,
+        });
+    }
+    Some(config)
 }
 
 /// 连接控制器；自动创建不存在的实例
@@ -258,21 +286,21 @@ pub(super) async fn connect_controller(
     axum::extract::Query(owner): axum::extract::Query<SetupOwner>,
     Json(config): Json<ControllerConfig>,
 ) -> impl IntoResponse {
-    let allowed = state
-        .app_config
-        .project()
-        .is_some_and(|project| allows_controller(&config, project.controllers));
-    if !allowed {
+    let Some(config) = state.app_config.project().and_then(|project| {
+        authorize_controller(config, project.controllers, |path, address| {
+            maapetit_maa::get_discovered_adb_device(&state.maa_state, path, address)
+        })
+    }) else {
         log::warn!(
-            "Web server rejected undeclared controller type on instance {}",
+            "Web server rejected controller configuration on instance {}",
             instance_id
         );
         return (
             StatusCode::FORBIDDEN,
-            Json(serde_json::json!({ "error": "当前配置未声明该类型的控制器，拒绝连接" })),
+            Json(serde_json::json!({ "error": "控制器类型未声明，或 ADB 设备未由宿主机发现" })),
         )
             .into_response();
-    }
+    };
 
     if maapetit_maa::create_instance(&state.maa_state, &instance_id).is_err() {
         return StatusCode::INTERNAL_SERVER_ERROR.into_response();
@@ -411,7 +439,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn http_controller_check_rejects_undeclared_adb_exec() {
+    fn http_controller_check_requires_a_project_declaration() {
         let pi = serde_json::json!({
             "controller": [{ "name": "petit_windows", "type": "Win32" }]
         });
@@ -427,22 +455,70 @@ mod tests {
             hdr_proxy: None,
         };
         let adb = ControllerConfig::Adb {
-            adb_path: "C:\\evil\\cmd.exe".to_string(),
+            adb_path: "adb.exe".to_string(),
             address: "127.0.0.1:5555".to_string(),
             screencap_methods: "0".to_string(),
             input_methods: "0".to_string(),
             config: "{}".to_string(),
             display_short_side: None,
         };
-        assert!(allows_controller(
-            &win32,
-            pi["controller"].as_array().unwrap()
-        ));
-        assert!(!allows_controller(
-            &adb,
-            pi["controller"].as_array().unwrap()
-        ));
-        assert!(!allows_controller(&win32, &[]));
+        let controllers = pi["controller"].as_array().unwrap();
+        let unexpected_lookup = |_: &str, _: &str| panic!("ADB lookup requires an Adb declaration");
+        assert_eq!(
+            authorize_controller(win32.clone(), controllers, unexpected_lookup),
+            Some(win32.clone())
+        );
+        assert!(authorize_controller(adb, controllers, unexpected_lookup).is_none());
+        assert!(authorize_controller(win32, &[], unexpected_lookup).is_none());
+    }
+
+    #[test]
+    fn http_adb_connection_uses_only_host_discovered_device_settings() {
+        let controllers = [serde_json::json!({ "name": "petit_adb", "type": "Adb" })];
+        let device = maapetit_maa::AdbDevice {
+            name: "Emulator".into(),
+            adb_path: "adb.exe".into(),
+            address: "127.0.0.1:5555".into(),
+            screencap_methods: 64,
+            input_methods: u64::MAX,
+            config: r#"{"emulator":{}}"#.into(),
+        };
+        let find_adb = |path: &str, address: &str| {
+            (path == device.adb_path && address == device.address).then(|| device.clone())
+        };
+        let request = |path: &str, address: &str| ControllerConfig::Adb {
+            adb_path: path.into(),
+            address: address.into(),
+            screencap_methods: "0".into(),
+            input_methods: "0".into(),
+            config: "{}".into(),
+            display_short_side: Some(720),
+        };
+        assert!(
+            authorize_controller(request("cmd.exe", &device.address), &controllers, find_adb)
+                .is_none()
+        );
+        assert!(authorize_controller(
+            request(&device.adb_path, "127.0.0.1:5556"),
+            &controllers,
+            find_adb
+        )
+        .is_none());
+        assert_eq!(
+            authorize_controller(
+                request(&device.adb_path, &device.address),
+                &controllers,
+                find_adb
+            ),
+            Some(ControllerConfig::Adb {
+                adb_path: device.adb_path.clone(),
+                address: device.address.clone(),
+                screencap_methods: device.screencap_methods.to_string(),
+                input_methods: device.input_methods.to_string(),
+                config: device.config.clone(),
+                display_short_side: Some(720),
+            })
+        );
     }
     #[test]
     fn only_project_declared_bundles_can_be_loaded() {

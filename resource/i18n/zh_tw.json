@@ -727,6 +727,8 @@
   "option.PlayerPositionCalibration.description": "選擇即時開啟 M 大地圖計算角色 (x, y, z) 座標的演算法。預設推薦「影像辨識」：將地圖視野與全島快取比對定位，速度較快；「兩線相交校準（實驗功能）」：將角色拖至畫面中央放大至最大後滑向相鄰地圖邊界以綠色區塊網格測距求交，尚未完成全解析度實機驗收，未確認雙軸觸邊時自動回退至影像辨識。",
   "option.PlayerPositionCalibration.case.ImageRecognition": "影像辨識",
   "option.PlayerPositionCalibration.case.AxisIntersection": "兩線相交校準（實驗功能）",
+  "controller.petit_adb.label": "Android 模擬器（ADB）",
+  "controller.petit_adb.description": "透過 ADB 連線 Android 模擬器，支援擷取畫面與觸控。遊戲任務須完成行動版介面適配後才會顯示。",
   "controller.petit_macos.label": "macOS 原生視窗",
   "controller.petit_macos.description": "連線 macOS 上的《星布谷地》視窗（預設搭配 MacGacha 啟停，亦可手動連線其他相容視窗）。需要螢幕錄製與輔助使用權限；失焦時暫停輸入。",
   "option.MacOSHost.label": "macOS 遊戲託管方案",

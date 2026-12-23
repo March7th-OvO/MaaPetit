@@ -746,6 +746,8 @@
   "option.PlayerPositionCalibration.description": "Select the algorithm used when opening the live M-map to compute the player's (x, y, z) position. Image recognition (recommended default) matches the map viewport against the cached island panorama for faster results; Two-line intersection (Experimental) centers the player at maximum zoom and slides to two adjacent map edges using the green chunk grid period—still pending live multi-aspect verification and automatically falls back to image recognition if both edges are not confirmed.",
   "option.PlayerPositionCalibration.case.ImageRecognition": "Image recognition",
   "option.PlayerPositionCalibration.case.AxisIntersection": "Two-line intersection (Experimental)",
+  "controller.petit_adb.label": "Android Emulator (ADB)",
+  "controller.petit_adb.description": "Connect to an Android emulator over ADB for screen capture and touch input. Game tasks appear once adapted to the mobile interface.",
   "controller.petit_macos.label": "macOS Native Window",
   "controller.petit_macos.description": "Connect to the Petit Planet window on macOS (MacGacha host by default; manual attachment works with any compatible window). Screen Recording and Accessibility permissions are required; input pauses on focus loss.",
   "option.MacOSHost.label": "macOS Game Host",
