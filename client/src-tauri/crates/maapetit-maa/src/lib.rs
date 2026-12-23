@@ -59,7 +59,7 @@ pub use commands::state::{
 };
 pub use commands::state::{
     diagnose_win32_windows, find_adb_devices, find_gamescope_instances, find_win32_windows,
-    find_wlroots_sockets,
+    find_wlroots_sockets, get_discovered_adb_device,
 };
 pub use commands::toolkit::{
     get_macos_permissions, request_macos_permissions, request_macos_permissions_sync,

@@ -80,6 +80,15 @@ pub async fn find_adb_devices(state: Arc<MaaState>) -> Result<Vec<AdbDevice>, St
     search(state, Devices::find_adb).await
 }
 
+/// Resolve a device from the last host-side scan, without running another ADB search.
+pub fn get_discovered_adb_device(
+    state: &MaaState,
+    adb_path: &str,
+    address: &str,
+) -> Option<AdbDevice> {
+    state.devices.cached_adb_device(adb_path, address)
+}
+
 pub async fn find_win32_windows(
     state: Arc<MaaState>,
     class_regex: Option<String>,

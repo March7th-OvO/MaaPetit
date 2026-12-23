@@ -638,6 +638,8 @@
   "option.PlayerPositionCalibration.description": "M 大マップから座標 (x, y, z) を算出する方式。標準推奨の「画像認識」は高速にキャッシュ照合します。「二線交差校正（実験的）」は最大ズームで 2 辺へスライドしてグリッド測距します（未確認時は自動で画像認識へフォールバック）。",
   "option.PlayerPositionCalibration.case.ImageRecognition": "画像認識",
   "option.PlayerPositionCalibration.case.AxisIntersection": "二線交差校正（実験的）",
+  "controller.petit_adb.label": "Android エミュレーター（ADB）",
+  "controller.petit_adb.description": "ADB 経由で Android エミュレーターに接続し、画面キャプチャとタッチ入力を行います。ゲームタスクはモバイル版の画面に対応してから表示されます。",
   "controller.petit_macos.label": "macOS ネイティブウィンドウ",
   "controller.petit_macos.description": "macOS 上の『プチプラネット』ウィンドウへ接続します（標準は MacGacha 連携、他互換ウィンドウも手動接続可）。画面収録・アクセシビリティ権限が必要で、非アクティブ時は入力を一時停止します。",
   "option.MacOSHost.label": "macOS ゲームホスト方式",

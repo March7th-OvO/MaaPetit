@@ -638,6 +638,8 @@
   "option.PlayerPositionCalibration.description": "M 전체 지도에서 캐릭터 (x, y, z) 좌표를 계산할 알고리즘을 선택합니다. 기본 권장 '이미지 인식'은 캐시와 빠르게 매칭하며, '두 직선 교차 보정(실험)'은 최대 확대 후 인접 지도 경계로 이동해 격자 주기로 교점을 구합니다(미확인 시 이미지 인식으로 자동 폴백).",
   "option.PlayerPositionCalibration.case.ImageRecognition": "이미지 인식",
   "option.PlayerPositionCalibration.case.AxisIntersection": "두 직선 교차 보정(실험)",
+  "controller.petit_adb.label": "Android 에뮬레이터 (ADB)",
+  "controller.petit_adb.description": "ADB로 Android 에뮬레이터에 연결하여 화면 캡처와 터치 입력을 지원합니다. 게임 작업은 모바일 화면에 맞게 적용된 후 표시됩니다.",
   "controller.petit_macos.label": "macOS 기본 창",
   "controller.petit_macos.description": "macOS의 《쁘띠플래닛》 창에 연결합니다(기본 MacGacha 연동, 호환 창 수동 연결 지원). 화면 기록 및 손쉬운 사용 권한이 필요하며 포커스 이탈 시 입력이 일시정지됩니다.",
   "option.MacOSHost.label": "macOS 게임 호스트",

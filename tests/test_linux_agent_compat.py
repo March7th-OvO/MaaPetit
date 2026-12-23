@@ -414,7 +414,7 @@ class InterfaceLinuxBindingTests(unittest.TestCase):
 
         self.assertEqual(
             interface["resource"][0]["controller"],
-            ["petit_windows", "petit_linux_gamescope", "petit_linux_portal", "petit_macos"],
+            ["petit_windows", "petit_linux_gamescope", "petit_linux_portal", "petit_macos", "petit_adb"],
         )
 
     def test_task_bindings_keep_windows_only_tasks_hidden(self) -> None:

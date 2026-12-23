@@ -642,6 +642,8 @@
   "option.PlayerPositionCalibration.description": "Chọn thuật toán dùng khi mở bản đồ M trực tiếp để tính vị trí (x, y, z) của người chơi. Nhận dạng hình ảnh (mặc định khuyến nghị) so khớp khung nhìn bản đồ với ảnh toàn cảnh đảo đã lưu để cho kết quả nhanh hơn; Giao điểm hai đường (Thử nghiệm) đưa người chơi vào giữa ở mức phóng to tối đa và trượt tới hai cạnh bản đồ kề nhau dựa trên chu kỳ lưới khối màu xanh lá — vẫn đang chờ kiểm chứng thực tế trên nhiều tỉ lệ khung hình và tự động quay về nhận dạng hình ảnh nếu không xác nhận được cả hai cạnh.",
   "option.PlayerPositionCalibration.case.ImageRecognition": "Nhận dạng hình ảnh",
   "option.PlayerPositionCalibration.case.AxisIntersection": "Giao điểm hai đường (Thử nghiệm)",
+  "controller.petit_adb.label": "Trình giả lập Android (ADB)",
+  "controller.petit_adb.description": "Kết nối với trình giả lập Android qua ADB để chụp màn hình và thao tác cảm ứng. Tác vụ trò chơi sẽ xuất hiện sau khi được điều chỉnh cho giao diện di động.",
   "controller.petit_macos.label": "Cửa sổ gốc macOS",
   "controller.petit_macos.description": "Kết nối với cửa sổ Petit Planet trên macOS (mặc định dùng MacGacha; cũng có thể kết nối thủ công với mọi cửa sổ tương thích). Cần quyền Ghi màn hình và Trợ năng; đầu vào tạm dừng khi mất tiêu điểm.",
   "option.MacOSHost.label": "Trình quản lý game macOS",
